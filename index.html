@@ -5,105 +5,95 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Medsafe Brasil | Educação Médica</title>
 <meta name="description" content="Cursos, plataforma e treinamentos da Medsafe Brasil.">
-<meta name="theme-color" content="#061636">
+<meta name="theme-color" content="#04102B">
 <style>
 @font-face{font-family:Poppins;font-weight:400;src:url(assets/fonts/Poppins-Regular.ttf)}
 @font-face{font-family:Poppins;font-weight:500;src:url(assets/fonts/Poppins-Medium.ttf)}
 @font-face{font-family:Poppins;font-weight:600;src:url(assets/fonts/Poppins-SemiBold.ttf)}
 @font-face{font-family:Poppins;font-weight:700;src:url(assets/fonts/Poppins-Bold.ttf)}
-:root{--navy:#061636;--azul:#0A2562;--cian:#22D3E6;--laranja:#F26E00;--claro:#F7A145;--txt:#C9DAEA}
+:root{--navy:#04102B;--cian:#22D3E6;--laranja:#F26E00;--claro:#F7A145;--txt:#C9DAEA}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{min-height:100vh;font-family:Poppins,system-ui,sans-serif;color:#fff;background:linear-gradient(170deg,#061636 0%,#0A2562 60%,#0E2F76 100%);background-attachment:fixed;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:-20%;z-index:0;pointer-events:none;
-  background:radial-gradient(42% 50% at 0% 0%,rgba(242,110,0,.34),transparent 72%),
-             radial-gradient(36% 50% at 100% 38%,rgba(255,255,255,.12),transparent 72%),
-             radial-gradient(50% 50% at 50% 100%,rgba(30,100,200,.26),transparent 70%);
-  animation:deriva 18s ease-in-out infinite alternate}
-@keyframes deriva{to{transform:translate3d(4%,3%,0) scale(1.08)}}
-main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:calc(34px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom))}
+body{min-height:100vh;font-family:Poppins,system-ui,sans-serif;color:#fff;background:var(--navy);overflow-x:hidden}
+
+/* fundo: Aurora (React Bits), com reserva em CSS se o aparelho não tiver WebGL2 */
+.fundo{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+  radial-gradient(60% 40% at 50% 0%,rgba(34,211,230,.28),transparent 70%),
+  radial-gradient(50% 36% at 90% 4%,rgba(242,110,0,.2),transparent 70%),
+  linear-gradient(180deg,#061636 0%,#04102B 70%)}
+.fundo canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fundo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(4,16,43,.85) 100%)}
+
+main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:calc(30px + env(safe-area-inset-top)) 18px calc(100px + env(safe-area-inset-bottom))}
 
 /* topo */
-.topo{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:30px}
-.palco{position:relative;width:240px;height:220px;display:grid;place-items:center;perspective:800px;opacity:0;transform:scale(.6);animation:zoom .9s cubic-bezier(.2,.9,.25,1.15) .05s forwards}
-.palco::before{content:"";position:absolute;inset:-10% -20%;background:radial-gradient(50% 50% at 50% 55%,rgba(242,110,0,.42),rgba(34,211,230,.16) 55%,transparent 72%);filter:blur(6px)}
+.topo{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:26px}
+.palco{position:relative;width:240px;height:210px;display:grid;place-items:center;perspective:800px;opacity:0;transform:scale(.6);animation:zoom .9s cubic-bezier(.2,.9,.25,1.15) .05s forwards}
+.palco::before{content:"";position:absolute;inset:-10% -20%;background:radial-gradient(50% 50% at 50% 55%,rgba(242,110,0,.4),rgba(34,211,230,.14) 55%,transparent 72%);filter:blur(6px)}
 .onda{position:absolute;left:50%;top:52%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:1px solid rgba(255,255,255,.28);opacity:0;animation:onda 4.5s ease-out infinite}
 .onda:nth-child(2){animation-delay:1.5s}.onda:nth-child(3){animation-delay:3s}
 @keyframes onda{0%{transform:scale(.55);opacity:.55}100%{transform:scale(1.9);opacity:0}}
-.simbolo{position:relative;width:190px;height:auto;display:block;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out;animation:flutua 6s ease-in-out infinite alternate;filter:drop-shadow(0 22px 28px rgba(0,0,0,.45))}
+.simbolo{position:relative;width:180px;height:auto;display:block;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out;animation:flutua 6s ease-in-out infinite alternate;filter:drop-shadow(0 22px 28px rgba(0,0,0,.45))}
 @keyframes flutua{from{translate:0 -6px;rotate:-3deg}to{translate:0 8px;rotate:4deg}}
 .marca{width:150px;height:auto;display:block;margin-top:2px;opacity:0;animation:zoom .7s cubic-bezier(.2,.9,.25,1.1) .3s forwards}
 .lema{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:12px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--txt);opacity:0;animation:zoom .7s ease .45s forwards}
 .lema span{display:block;width:30px;height:1px;background:linear-gradient(90deg,transparent,var(--laranja))}
 .lema span:last-child{background:linear-gradient(90deg,var(--laranja),transparent)}
 
-
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:168px;padding:18px 16px 16px;border-radius:22px;overflow:hidden;color:#fff;text-decoration:none;isolation:isolate;
-  background:linear-gradient(160deg,#0C2A66 0%,#0A2152 100%);border:1px solid rgba(255,255,255,.13);
-  transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
-.card::before{content:"";position:absolute;z-index:-1;width:190px;height:190px;right:-52px;top:-46px;background:url(assets/simbolo-3d.webp) center/contain no-repeat;opacity:.17;filter:blur(1px);transform:rotate(-12deg);transition:transform .6s ease,opacity .3s}
-.card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.34);box-shadow:0 16px 34px rgba(0,0,0,.35)}
-.card:hover::before{transform:rotate(6deg) scale(1.08);opacity:.28}
-.card:active{transform:scale(.975)}
-.card small{display:block;margin-bottom:8px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--cian)}
-.card h2{font-size:19px;font-weight:700;line-height:1.15;letter-spacing:-.015em}
-.card p{margin-top:6px;font-size:13px;line-height:1.4;color:var(--txt)}
-.card .seta{position:absolute;right:14px;top:14px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);transition:background .25s,transform .25s}
+/* lista de cartões */
+.lista{display:flex;flex-direction:column;gap:12px}
+.card{position:relative;display:flex;align-items:center;gap:16px;padding:14px 16px 14px 14px;border-radius:22px;color:#fff;text-decoration:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.045));border:1px solid rgba(255,255,255,.16);
+  -webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);
+  box-shadow:0 10px 30px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.14);
+  transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .25s,box-shadow .25s,background .25s;-webkit-tap-highlight-color:transparent}
+.card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.34);box-shadow:0 16px 36px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.2)}
+.card:active{transform:scale(.98)}
+.ico{flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;color:var(--cian);background:rgba(34,211,230,.1);border:1px solid rgba(34,211,230,.28)}
+.ico svg{width:28px;height:28px}
+.corpo{flex:1;min-width:0}
+.corpo small{display:block;margin-bottom:3px;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--cian)}
+.corpo h2{font-size:17px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
+.corpo p{margin-top:3px;font-size:12.5px;line-height:1.4;color:var(--txt)}
+.seta{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);transition:background .25s,transform .25s}
+.seta svg{width:15px;height:15px}
 .card:hover .seta{background:var(--laranja);transform:rotate(-45deg)}
-.card .seta svg{width:14px;height:14px}
-.larga{grid-column:1/-1}
-.card:not(.larga){justify-content:flex-start;padding-top:58px}
-.card:not(.larga) h2{font-size:16px;overflow-wrap:anywhere;hyphens:manual}
-.destaque h2{font-size:30px}
 
 /* destaque: Intensivo */
-.destaque{min-height:300px;padding:22px 20px 20px;background:linear-gradient(155deg,#F26E00 0%,#C94F00 55%,#8E3600 100%);border-color:rgba(255,255,255,.22)}
-.destaque::before{width:300px;height:300px;right:-70px;top:-70px;opacity:.3;filter:none}
-.destaque small{color:#fff;opacity:.92}
-.destaque h2{font-size:34px;line-height:1.03;letter-spacing:-.03em}
-.destaque p{font-size:14px;color:#FFE9D6;max-width:26ch}
+.destaque{flex-direction:column;align-items:stretch;gap:0;padding:20px 20px 18px;border-color:rgba(247,161,69,.55);
+  background:linear-gradient(145deg,rgba(242,110,0,.82),rgba(201,79,0,.5) 60%,rgba(142,54,0,.4));
+  box-shadow:0 16px 40px rgba(242,110,0,.22),inset 0 1px 0 rgba(255,255,255,.25)}
+.destaque:hover{border-color:rgba(247,161,69,.9)}
+.destaque .topo-card{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.destaque .logo-card{width:112px;height:auto;display:block}
+.chip{white-space:nowrap;display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;background:rgba(0,0,0,.28);font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.chip i{width:7px;height:7px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 0 rgba(74,222,128,.7);animation:pisca 2s infinite}
+@keyframes pisca{70%{box-shadow:0 0 0 7px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.destaque h2{margin-top:22px;font-size:27px;font-weight:700;line-height:1.08;letter-spacing:-.025em}
+.destaque .dados{margin-top:8px;font-size:13.5px;color:#FFE9D6}
+.destaque .rodape-card{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tempo{display:flex;align-items:baseline;gap:8px;font-size:13px;color:#FFE9D6}
+.tempo b{font-size:30px;font-weight:700;color:#fff;line-height:1;font-variant-numeric:tabular-nums}
 .destaque .seta{background:rgba(255,255,255,.22)}
 .destaque:hover .seta{background:#fff;color:var(--laranja)}
-.tempo{margin-top:16px;display:flex;align-items:baseline;gap:8px;font-size:13px;color:#FFE9D6}
-.tempo b{font-size:30px;font-weight:700;color:#fff;line-height:1;font-variant-numeric:tabular-nums}
-.tempo span:empty{display:none}
 
-/* plataforma (largo, claro) */
-.academy{min-height:150px;background:linear-gradient(160deg,#0E9AA7 0%,#0A6F86 100%);border-color:rgba(255,255,255,.2)}
-.academy small{color:#fff;opacity:.9}
-.academy p{color:#E3F7FA}
+/* Safe Academy: logo sobre bloco claro */
+.logo-bloco{flex:none;width:112px;height:58px;border-radius:16px;background:#fff;display:grid;place-items:center;padding:0 8px}
+.logo-bloco img{width:100%;height:auto;display:block}
 
-/* sem link ainda */
+/* WhatsApp: botão flutuante */
+.fab{position:fixed;right:max(18px,calc(50% - 242px));bottom:calc(20px + env(safe-area-inset-bottom));z-index:20;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#2EE078,#1AA94C);box-shadow:0 10px 26px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.25) inset;text-decoration:none;opacity:0;transform:scale(.4);animation:zoom .7s cubic-bezier(.2,.9,.25,1.2) 1.2s forwards;transition:transform .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+.fab svg{width:32px;height:32px}
+.fab::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25D366;opacity:.5;z-index:-1;animation:fabonda 2.6s ease-out 2s infinite}
+@keyframes fabonda{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.7);opacity:0}}
+.fab:hover{transform:translateY(-3px) scale(1.05)}
+.fab:active{transform:scale(.94)}
+
 .card.sem-link{cursor:default}
-.card.sem-link .seta{display:none}
-.card.sem-link::after{content:"link a confirmar";position:absolute;right:12px;top:12px;padding:4px 9px;border-radius:999px;font-size:10px;font-weight:600;letter-spacing:.04em;background:rgba(255,255,255,.14);color:#fff}
+.card.sem-link .seta{opacity:.3}
 
-/* cartão com foto */
-.card.com-foto{background:#061636 var(--foto) center/cover no-repeat}
-.card.com-foto::before{display:none}
-.card.com-foto::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,22,54,.05) 20%,rgba(6,22,54,.88) 100%)}
-.card.com-foto.sem-link::after{inset:auto}
-
-/* logos nos cartões */
-.logo-card{width:132px;height:auto;display:block;margin-bottom:auto}
-.destaque .logo-card{margin-bottom:auto}
-.destaque{justify-content:flex-start}
-.destaque small{margin-top:auto}
-.academy{background:#fff;border-color:#fff;color:#071A3E}
-.academy .logo-academy{width:190px;height:auto;display:block;margin:2px 0 10px -6px}
-.academy p{color:#33435A;margin-top:0}
-.academy .seta{background:#E6FAFC;color:#071A3E}
-.academy:hover .seta{background:var(--laranja);color:#fff}
-.academy::before{opacity:.07}
-
-/* WhatsApp */
-.zap{min-height:110px;background:linear-gradient(160deg,#1FBE5C 0%,#128C45 100%);border-color:rgba(255,255,255,.22)}
-.zap small{color:#fff;opacity:.92}
-.zap p{color:#E4FBEC}
 /* rodapé */
-.rodape{margin-top:30px;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13px;color:var(--txt)}
-.rodape .redes{display:flex;gap:18px}
+.rodape{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13px;color:var(--txt)}
 .rodape a{color:#fff;text-decoration:none;font-weight:500;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:1px}
 .rodape a:hover{border-color:var(--laranja)}
 
@@ -111,15 +101,18 @@ main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:calc(34px
 .rv{opacity:0;transform:scale(.72)}
 .rv.in{animation:zoom .65s cubic-bezier(.2,.9,.25,1.12) forwards;animation-delay:var(--d,0s)}
 @keyframes zoom{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:none}}
-:reduce){*,*::before{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
-@media (min-width:560px){main{padding-top:56px}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.rv,.palco,.marca,.lema{opacity:1!important;transform:none!important}}
+@media (min-width:560px){main{padding-top:48px}}
 </style>
 </head>
 <body>
+
+<div class="fundo" id="fundo" aria-hidden="true"><canvas id="aurora"></canvas></div>
+
 <main>
 
   <header class="topo">
-    <div class="palco" id="palco" aria-hidden="true">
+    <div class="palco" aria-hidden="true">
       <i class="onda"></i><i class="onda"></i><i class="onda"></i>
       <img class="simbolo" id="simbolo" src="assets/simbolo-3d.webp" alt="">
     </div>
@@ -127,77 +120,70 @@ main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:calc(34px
     <p class="lema"><span></span>Educação médica<span></span></p>
   </header>
 
-  <section class="cards" aria-label="Produtos da Medsafe">
+  <section class="lista" aria-label="Produtos da Medsafe">
 
-    <a class="card destaque larga rv" style="--i:1" data-link="intensivo" href="#">
-      <span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      <img class="logo-card" src="assets/logo-intensivo.png" alt="Intensivo HGV Medsafe">
-      <small>Inscrições abertas</small>
+    <a class="card destaque rv" data-link="intensivo" href="#">
+      <div class="topo-card">
+        <img class="logo-card" src="assets/logo-intensivo.png" alt="Intensivo HGV Medsafe">
+        <span class="chip"><i></i>Inscrições abertas</span>
+      </div>
       <h2>Revisão presencial para a prova do HGV</h2>
-      <p>09/01/2027 · Teresina (PI)</p>
-      <div class="tempo" id="tempo"><b id="dias">--</b><span>dias para começar</span></div>
+      <p class="dados">09/01/2027 · Teresina (PI)</p>
+      <div class="rodape-card">
+        <div class="tempo" id="tempo"><b id="dias">--</b><span>dias para começar</span></div>
+        <span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
     </a>
 
-    <a class="card academy larga rv" style="--i:2" data-link="academy" href="#">
+    <a class="card rv" data-link="academy" href="#">
+      <span class="logo-bloco"><img src="assets/logo-safeacademy.png" alt="Safe Academy"></span>
+      <span class="corpo"><small>Plataforma</small><p>Cursos, questões, flashcards, bulário e IA de apoio.</p></span>
       <span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      <img class="logo-academy" src="assets/logo-safeacademy.png" alt="Safe Academy">
-      <p>Cursos, questões, flashcards, bulário e IA de apoio.</p>
     </a>
 
-    <a class="card rv" style="--i:3" data-link="teca" href="#">
+    <a class="card rv" data-link="teca" href="#">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5.2 5.2 0 0 0-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 0 0-7.4 7.4L12 21l8.8-8a5.2 5.2 0 0 0 0-7.4z"/><polyline points="6 12.5 9 12.5 10.5 10 13 15 14.5 12.5 18 12.5"/></svg></span>
+      <span class="corpo"><small>Presencial · SBC</small><h2>TECA SBC</h2><p>Emergências cardiovasculares. Lista de espera aberta.</p></span>
       <span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      <small>Presencial · SBC</small>
-      <h2>TECA SBC</h2>
-      <p>Emergências cardiovasculares. Lista de espera aberta.</p>
     </a>
 
-    <a class="card rv" style="--i:4" data-link="handson" href="#">
+    <a class="card rv" data-link="handson" href="#">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></span>
+      <span class="corpo"><small>Presencial</small><h2>HandsON</h2><p>Mão na massa em simulador, com instrutor.</p></span>
       <span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      <small>Presencial</small>
-      <h2>HandsON</h2>
-      <p>Mão na massa em simulador, com instrutor.</p>
     </a>
 
-    <a class="card rv" style="--i:5" data-link="ecg" href="#">
+    <a class="card rv" data-link="ecg" href="#">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+      <span class="corpo"><small>Curso</small><h2>Eletrocardiograma</h2><p>Matrícula híbrida.</p></span>
       <span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      <small>Curso</small>
-      <h2>Eletro&shy;cardio&shy;grama</h2>
-      <p>Matrícula híbrida.</p>
     </a>
 
-    <a class="card rv" style="--i:6" data-link="calculo" href="#">
+    <a class="card rv" data-link="calculo" href="#">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/></svg></span>
+      <span class="corpo"><small>Curso</small><h2>Cálculo de Medicamentos</h2><p>Matrícula híbrida.</p></span>
       <span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      <small>Curso</small>
-      <h2>Cálculo de Medicamentos</h2>
-      <p>Matrícula híbrida.</p>
-    </a>
-
-    <a class="card zap larga rv" style="--i:6" data-link="whats" href="#">
-      <span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      <small>Atendimento</small>
-      <h2>Falar no WhatsApp</h2>
-      <p>Tire suas dúvidas com a equipe da Medsafe.</p>
     </a>
 
   </section>
 
-  <footer class="rodape rv" style="--i:8">
-    <div class="redes">
-      <a href="https://instagram.com/medsafebrasil" target="_blank" rel="noopener">@medsafebrasil</a>
-    </div>
+  <footer class="rodape rv">
+    <a href="https://instagram.com/medsafebrasil" target="_blank" rel="noopener">@medsafebrasil</a>
     <a href="https://medsafebrasil.com.br" target="_blank" rel="noopener">medsafebrasil.com.br</a>
   </footer>
+
+<a class="fab" data-link="whats" href="#" aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.04 3C9.4 3 4 8.36 4 14.96c0 2.3.66 4.45 1.8 6.27L4 29l7.96-1.75a12.1 12.1 0 0 0 4.08.7C22.68 27.95 28 22.6 28 16c0-6.6-5.32-13-11.96-13zm0 22.4c-1.3 0-2.56-.28-3.7-.8l-.27-.13-4.7 1.03 1.05-4.55-.17-.28a9.4 9.4 0 0 1-1.46-5c0-5.2 4.3-9.4 9.6-9.4 5.28 0 9.6 4.2 9.6 9.4 0 5.2-4.32 9.73-9.95 9.73zm5.3-7.1c-.3-.14-1.7-.84-1.97-.93-.27-.1-.46-.14-.65.14-.2.3-.75.93-.92 1.12-.17.2-.34.22-.63.08-.3-.15-1.25-.46-2.37-1.45-.88-.78-1.46-1.74-1.63-2.03-.17-.3-.02-.45.13-.6.13-.13.3-.34.44-.5.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.14-.66-1.58-.9-2.16-.24-.57-.48-.5-.66-.5h-.56c-.2 0-.52.07-.8.37-.27.3-1.03 1-1.03 2.45s1.06 2.84 1.2 3.04c.15.2 2.08 3.2 5.05 4.48.7.3 1.26.48 1.7.62.7.22 1.35.2 1.86.12.57-.08 1.74-.7 1.98-1.4.25-.68.25-1.27.17-1.4-.07-.12-.27-.2-.57-.34z"/></svg></a>
 
 </main>
 
 <script>
   // ===== EDITE AQUI =====
-  // Coloque o link de cada cartão. Cartão com link vazio aparece com a etiqueta "link a confirmar".
+  // Link de cada cartão. Cartão com link vazio aparece apagado e não abre nada.
   const LINKS = {
     intensivo: 'https://intensivo.medsafebrasil.com.br',
-    handson:   'https://www.handsonmedsafebrasil.com.br/#ingresso',
     academy:   'https://safeacademy.medsafebrasil.com.br/login',
     teca:      'https://www.tecamedsafebrasil.com.br/#ingresso',
+    handson:   'https://www.handsonmedsafebrasil.com.br/#ingresso',
     ecg:       'https://ensino.medsafebrasil.com.br/matricula/matricula-hibrida/JM4KE7G',
     calculo:   'https://ensino.medsafebrasil.com.br/matricula/matricula-hibrida/V8Y2J9A',
     whats:     '86998079236'   // só números com DDD
@@ -210,16 +196,6 @@ main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:calc(34px
     else { a.classList.add('sem-link'); a.removeAttribute('href'); }
   });
 
-
-  // Fotos dos cartões: coloque assets/fotos/intensivo.jpg, academy.jpg, teca.jpg e handson.jpg (vertical ou quadrada).
-  ['intensivo', 'academy', 'teca', 'handson'].forEach(function (k) {
-    const img = new Image();
-    img.onload = function () {
-      const c = document.querySelector('[data-link="' + k + '"]');
-      c.style.setProperty('--foto', 'url(assets/fotos/' + k + '.jpg)'); c.classList.add('com-foto');
-    };
-    img.src = 'assets/fotos/' + k + '.jpg';
-  });
   // entrada em zoom quando o cartão aparece na tela
   (function () {
     const itens = document.querySelectorAll('.rv');
@@ -244,6 +220,7 @@ main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:calc(34px
       s.style.setProperty('--ry', (x * 30) + 'deg'); s.style.setProperty('--rx', (-y * 24) + 'deg');
     });
   })();
+
   // dias até o Intensivo (09/01/2027, 8h)
   (function () {
     const alvo = new Date('2027-01-09T08:00:00-03:00').getTime();
@@ -251,6 +228,167 @@ main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:calc(34px
     const bloco = document.getElementById('tempo');
     if (d > 0) document.getElementById('dias').textContent = d; else bloco.style.display = 'none';
   })();
+</script>
+
+<script>
+/* Fundo "Aurora" do React Bits (reactbits.dev, DavidHDev/react-bits), adaptado para HTML puro.
+   Cores da Medsafe. Sem WebGL2 ou com "reduzir movimento": fica o degradê de reserva do CSS. */
+(function () {
+  const canvas = document.getElementById('aurora');
+  const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false });
+  if (!gl) return;
+
+  const COLORS = ['#1CA0AB', '#1E64C8', '#22D3E6'];
+  const OPTS = { amplitude: 1.0, blend: 0.6, speed: 0.5, height: 0.3, scale: 1, glow: 0.6, brightness: 0.8, layers: 2, intro: 2.4 };
+  const MAX_STOPS = 5, MAX_LAYERS = 3;
+
+  const VERT = '#version 300 es\nin vec2 aPosition;\nvoid main(){gl_Position=vec4(aPosition,0.0,1.0);}';
+  const FRAG = `#version 300 es
+precision highp float;
+precision highp int;
+uniform vec2 uResolution;
+uniform float uTime;
+uniform vec3 uStops[${MAX_STOPS}];
+uniform int uStopCount;
+uniform float uAmplitude;
+uniform float uBlend;
+uniform float uHeight;
+uniform float uScale;
+uniform float uGlow;
+uniform float uBrightness;
+uniform int uLayers;
+uniform float uReveal;
+out vec4 outColor;
+vec3 permute(vec3 x){return mod(((x*34.0)+1.0)*x,289.0);}
+float snoise(vec2 v){
+  const vec4 C=vec4(0.211324865405187,0.366025403784439,-0.577350269189626,0.024390243902439);
+  vec2 i=floor(v+dot(v,C.yy)); vec2 x0=v-i+dot(i,C.xx);
+  vec2 i1=(x0.x>x0.y)?vec2(1.0,0.0):vec2(0.0,1.0);
+  vec4 x12=x0.xyxy+C.xxzz; x12.xy-=i1; i=mod(i,289.0);
+  vec3 p=permute(permute(i.y+vec3(0.0,i1.y,1.0))+i.x+vec3(0.0,i1.x,1.0));
+  vec3 m=max(0.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0.0);
+  m=m*m; m=m*m;
+  vec3 x=2.0*fract(p*C.www)-1.0; vec3 h=abs(x)-0.5; vec3 ox=floor(x+0.5); vec3 a0=x-ox;
+  m*=1.79284291400159-0.85373472095314*(a0*a0+h*h);
+  vec3 g; g.x=a0.x*x0.x+h.x*x0.y; g.yz=a0.yz*x12.xz+h.yz*x12.yw;
+  return 130.0*dot(m,g);
+}
+float smootherstep(float e0,float e1,float x){float t=clamp((x-e0)/(e1-e0),0.0,1.0);return t*t*t*(t*(t*6.0-15.0)+10.0);}
+vec3 oklabToLinear(vec3 c){
+  float l=c.x+0.3963377774*c.y+0.2158037573*c.z;
+  float m=c.x-0.1055613458*c.y-0.0638541728*c.z;
+  float s=c.x-0.0894841775*c.y-1.2914855480*c.z;
+  l=l*l*l; m=m*m*m; s=s*s*s;
+  return vec3(4.0767416621*l-3.3077115913*m+0.2309699292*s,-1.2684380046*l+2.6097574011*m-0.3413193965*s,-0.0041960863*l-0.7034186147*m+1.7076147010*s);
+}
+vec3 toSrgb(vec3 c){c=clamp(c,0.0,1.0);return mix(c*12.92,1.055*pow(c,vec3(1.0/2.4))-0.055,step(0.0031308,c));}
+vec3 ramp(float t){
+  float x=clamp(t,0.0,1.0)*float(uStopCount-1);
+  int i=int(min(floor(x),float(uStopCount-2)));
+  float f=x-float(i); f=f*f*(3.0-2.0*f);
+  vec3 lch=mix(uStops[i],uStops[i+1],f);
+  return toSrgb(oklabToLinear(vec3(lch.x,lch.y*cos(lch.z),lch.y*sin(lch.z))));
+}
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+void main(){
+  vec2 frag=gl_FragCoord.xy;
+  float y=1.0-frag.y/uResolution.y;
+  float u=frag.x/uResolution.x;
+  float X=(frag.x-uResolution.x*0.5)/uResolution.y;
+  float t=uTime;
+  vec3 glow=vec3(0.0); float cover=0.0;
+  for(int k=0;k<${MAX_LAYERS};k++){
+    if(k>=uLayers) break;
+    float layer=float(k); float seed=layer*13.7; float pace=t*(1.0-layer*0.18);
+    float warp=snoise(vec2(X*0.45*uScale+pace*0.02+seed,pace*0.05+seed));
+    float wave=snoise(vec2(X*0.75*uScale+warp*0.35-pace*0.03+seed,pace*0.07-seed))*0.72
+      +snoise(vec2(X*1.6*uScale+warp*0.5+pace*0.04-seed,pace*0.1+seed*0.5))*0.28;
+    float hem=uHeight+layer*0.07+wave*0.15*uAmplitude;
+    hem=mix(-0.25,hem,uReveal);
+    float soft=(0.04+uBlend*0.16)*(1.0+layer*0.9);
+    float rise=hem-y;
+    float low=-soft-uGlow*0.14; float high=0.26+soft*0.6;
+    float body=pow(smootherstep(low,high,rise),1.5+uGlow*0.6);
+    float lobes=0.86+0.14*snoise(vec2(X*0.9*uScale-pace*0.025+seed,y*0.3+pace*0.04));
+    float alpha=body*lobes*(layer<0.5?1.0:0.32/layer);
+    alpha=clamp(alpha,0.0,1.0);
+    vec3 tint=ramp(u+0.05*sin(pace*0.08+layer*2.3)+layer*0.1+max(rise,0.0)*0.05);
+    glow=1.0-(1.0-glow)*(1.0-tint*alpha);
+    cover=1.0-(1.0-cover)*(1.0-alpha);
+  }
+  float fade=smootherstep(0.0,0.7,uReveal);
+  float strength=clamp(uBrightness,0.0,2.0);
+  glow*=fade*min(strength,1.0); cover*=fade*min(strength,1.0);
+  glow=1.0-pow(1.0-glow,vec3(max(strength,1.0)));
+  float dither=(hash(frag)-0.5)/255.0;
+  outColor=vec4(glow+dither,clamp(cover+dither,0.0,1.0));
+}`;
+
+  function compile(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; }
+  const vs = compile(gl.VERTEX_SHADER, VERT), fs = compile(gl.FRAGMENT_SHADER, FRAG);
+  if (!vs || !fs) return;
+  const prog = gl.createProgram();
+  gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.bindAttribLocation(prog, 0, 'aPosition'); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+  const U = {};
+  for (let i = 0, n = gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS); i < n; i++) { const inf = gl.getActiveUniform(prog, i); U[inf.name.replace('[0]', '')] = gl.getUniformLocation(prog, inf.name); }
+
+  const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+
+  function toOklch(rgb) {
+    const c = rgb.map(function (v) { return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    const l = Math.cbrt(0.4122214708 * c[0] + 0.5363325363 * c[1] + 0.0514459929 * c[2]);
+    const m = Math.cbrt(0.2119034982 * c[0] + 0.6806995451 * c[1] + 0.1073969566 * c[2]);
+    const s = Math.cbrt(0.0883024619 * c[0] + 0.2817188376 * c[1] + 0.6299787005 * c[2]);
+    const L = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s;
+    const a = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
+    const b = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
+    return [L, Math.hypot(a, b), Math.atan2(b, a)];
+  }
+  const hex = function (h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16) / 255; }); };
+  const palette = new Float32Array(MAX_STOPS * 3);
+  let prev = null;
+  COLORS.map(function (h) { return toOklch(hex(h)); }).forEach(function (st, i) {
+    let hue = st[2]; if (prev !== null) { while (hue - prev > Math.PI) hue -= 2 * Math.PI; while (hue - prev < -Math.PI) hue += 2 * Math.PI; }
+    prev = hue; palette.set([st[0], st[1], hue], i * 3);
+  });
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let clock = 0, reveal = reduce ? 1 : 0, last = 0, raf = 0;
+
+  function resize() {
+    const r = Math.min(devicePixelRatio || 1, 1.5);
+    canvas.width = Math.max(1, Math.round(innerWidth * r)); canvas.height = Math.max(1, Math.round(innerHeight * r));
+  }
+  function draw() {
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.useProgram(prog); gl.bindVertexArray(vao);
+    gl.uniform2f(U.uResolution, canvas.width, canvas.height);
+    gl.uniform1f(U.uTime, clock);
+    gl.uniform3fv(U.uStops, palette); gl.uniform1i(U.uStopCount, COLORS.length);
+    gl.uniform1f(U.uAmplitude, OPTS.amplitude); gl.uniform1f(U.uBlend, OPTS.blend);
+    gl.uniform1f(U.uHeight, OPTS.height); gl.uniform1f(U.uScale, OPTS.scale);
+    gl.uniform1f(U.uGlow, OPTS.glow); gl.uniform1f(U.uBrightness, OPTS.brightness);
+    gl.uniform1i(U.uLayers, OPTS.layers); gl.uniform1f(U.uReveal, 1 - Math.pow(1 - reveal, 3));
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  function frame(now) {
+    raf = 0;
+    if (document.hidden) return;
+    const dt = last ? Math.min(0.05, Math.max(0.0005, (now - last) / 1000)) : 1 / 60; last = now;
+    if (!reduce) clock += dt * OPTS.speed;
+    if (reveal < 1) reveal = Math.min(1, reveal + dt / OPTS.intro);
+    draw();
+    if (!reduce || reveal < 1) raf = requestAnimationFrame(frame);
+  }
+  addEventListener('resize', function () { resize(); draw(); });
+  document.addEventListener('visibilitychange', function () { last = 0; if (!raf) raf = requestAnimationFrame(frame); });
+  resize(); raf = requestAnimationFrame(frame);
+})();
 </script>
 </body>
 </html>
